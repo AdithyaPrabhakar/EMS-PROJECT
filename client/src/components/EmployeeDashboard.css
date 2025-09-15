@@ -1,0 +1,507 @@
+/* General Layout */
+.dashboard-container {
+  min-height: 100vh;
+  background-color: #f9fafb; /* Replaces bg-gray-50 */
+  padding: 1rem; /* Replaces p-4 */
+  font-family: sans-serif;
+}
+
+.dashboard-content {
+  max-width: 80rem; /* Replaces max-w-7xl */
+  margin: 0 auto; /* Replaces mx-auto */
+  padding: 1rem;
+}
+
+/* Header */
+.dashboard-header {
+  margin-bottom: 2rem; /* Replaces mb-8 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Replaces space-x-4 */
+}
+
+.avatar-large {
+  width: 4rem; /* Replaces w-16 */
+  height: 4rem; /* Replaces h-16 */
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.employee-name {
+  font-size: 1.5rem; /* Replaces text-2xl */
+  font-weight: 600;
+}
+
+.employee-info {
+  font-size: 0.875rem; /* Replaces text-sm */
+  color: #6b7280; /* Replaces text-muted-foreground */
+}
+
+.header-right {
+  text-align: right;
+}
+
+.employee-info-label {
+  font-size: 0.875rem; /* Replaces text-sm */
+  color: #6b7280; /* Replaces text-muted-foreground */
+}
+
+/* Tabs */
+.dashboard-tabs {
+  margin-top: 1.5rem; /* Replaces space-y-6 */
+}
+
+.tabs-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  border-bottom: 1px solid #e5e7eb; /* Replaces border */
+}
+
+.tab-trigger {
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  text-align: center;
+  color: #6b7280;
+  transition: color 0.2s, border-color 0.2s;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+}
+
+.tab-trigger.active {
+  color: #000;
+  border-bottom-color: #000;
+}
+
+.tab-content {
+  margin-top: 1.5rem;
+}
+
+/* Cards */
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 0.875rem;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  color: #6b7280;
+}
+
+.card-content {
+  padding-top: 0.5rem;
+}
+
+.card-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.card-description {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.card-header-full {
+  padding: 1.5rem 1.5rem 0.5rem;
+}
+
+.card-title-lg {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.card-description-lg {
+  color: #6b7280;
+}
+
+.card-content-full {
+  padding: 1.5rem;
+}
+
+/* Grids */
+.overview-cards-grid {
+  display: grid;
+  gap: 1.5rem; /* Replaces gap-6 */
+}
+
+.overview-sections-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Responsive grid for larger screens */
+@media (min-width: 768px) {
+  .overview-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .overview-sections-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Payslip Item */
+.payslip-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+}
+
+.payslip-month {
+  font-weight: 500;
+}
+
+.payslip-net-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.payslip-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.button-icon-only {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.button-icon-only:hover {
+  background-color: #f3f4f6;
+}
+
+/* Activity Feed */
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem; /* Replaces space-x-3 */
+}
+
+.activity-icon-green {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #22c55e;
+  margin-top: 0.125rem;
+}
+
+.activity-icon-yellow {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #eab308;
+  margin-top: 0.125rem;
+}
+
+.activity-icon-blue {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #3b82f6;
+  margin-top: 0.125rem;
+}
+
+.activity-text {
+  font-size: 0.875rem;
+}
+
+.activity-timestamp {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Payslips Tab - Full List */
+.payslips-header,
+.disputes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-title {
+  font-size: 1.5rem;
+}
+
+.section-description {
+  color: #6b7280;
+}
+
+.payslips-list,
+.disputes-list {
+  margin-top: 1rem;
+}
+
+.card-payslip {
+  margin-bottom: 1rem;
+}
+
+.payslip-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .payslip-card-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.payslip-details-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.payslip-icon-bg {
+  background-color: #eff6ff;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.payslip-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #2563eb;
+}
+
+.payslip-month-title {
+  font-weight: 600;
+}
+
+.payslip-date {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.payslip-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .payslip-summary-grid {
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    max-width: 30rem;
+    text-align: right;
+  }
+}
+
+.summary-label {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.summary-value {
+  font-weight: 500;
+}
+
+.summary-net {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.green-text {
+  color: #16a34a; /* Replaces text-green-600 */
+}
+
+.red-text {
+  color: #dc2626; /* Replaces text-red-600 */
+}
+
+.payslip-actions-full {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.button,
+.button-primary,
+.button-secondary {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.button {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  color: #000;
+}
+
+.button-primary {
+  background-color: #000;
+  color: #fff;
+  border: 1px solid #000;
+}
+
+.button-secondary {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #e5e7eb;
+}
+
+.button:hover {
+  background-color: #f3f4f6;
+}
+
+.button-primary:hover {
+  background-color: #1f2937;
+}
+
+.button-secondary:hover {
+  background-color: #f3f4f6;
+}
+
+.icon-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Badges */
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  display: inline-block;
+}
+
+.badge-resolved {
+  background-color: #22c55e;
+  color: #fff;
+}
+
+.badge-in-progress {
+  background-color: #eab308;
+  color: #fff;
+}
+
+.badge-category {
+  border: 1px solid #e5e7eb;
+  background-color: transparent;
+  color: #6b7280;
+}
+
+/* Profile Tab */
+.card-profile {
+  margin-top: 1.5rem;
+}
+
+.profile-card-content {
+  padding: 1.5rem;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.avatar-xl {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.separator {
+  margin: 1.5rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.profile-info-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .profile-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.info-section {
+  margin-bottom: 1rem;
+}
+
+.info-section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.info-group {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.info-value {
+  font-weight: 500;
+}
+
+.profile-buttons {
+  display: flex;
+  gap: 0.5rem;
+}

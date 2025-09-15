@@ -1,0 +1,11 @@
+/* In your CSS file, e.g., App.css */
+.btn-black {
+  background-color: black;
+  color: white;
+  border: none; /* optional, remove border */
+}
+
+.btn-black:hover {
+  background-color: #333; /* slightly lighter on hover */
+  color: white;
+}

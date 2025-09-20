@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./EmployeeDashboard.css";
+import EmployeeDashboard from "./stats";
 import OverviewTab from "./overviewtab";
+import Dispute from "./dispute";
+import RaiseDisputeForm from "./RaiseDisputeForm";
 // Helper Functions
+
 const formatCurrency = (amount) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
 
@@ -28,11 +32,10 @@ const getStatusBadge = (status) => {
 };
 
 function Dashboard() {
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState("EmployeeDashboard");
   const [employee, setEmployee] = useState(null);
   const [loading, setLoading] = useState(true);
   const [profilePicUploading, setProfilePicUploading] = useState(false);
-
   axios.defaults.withCredentials = true;
 
   // Fetch logged-in employee data
@@ -49,6 +52,8 @@ function Dashboard() {
     };
     fetchEmployee();
   }, []);
+
+
 
   // Handle profile picture change
   const handleProfilePicChange = async (e) => {
@@ -110,17 +115,16 @@ function Dashboard() {
         <div className="dashboard-tabs">
           <div className="tabs-list">
               <button
-                className={`tab-trigger ${activeTab === "overview" ? "active" : ""}`}
-                onClick={() => setActiveTab("overview")}>
+                 className={`tab-trigger ${activeTab === "EmployeeDashboard" ? "active" : ""}`} 
+                 onClick={() => setActiveTab("EmployeeDashboard")}>
                 Overview
               </button>
 
 
 
             <button
-              className={`tab-trigger ${activeTab === "payslips" ? "active" : ""}`}
-              onClick={() => setActiveTab("payslips")}
-            >
+              className={`tab-trigger ${activeTab === "overview" ? "active" : ""}`}
+                onClick={() => setActiveTab("overview")}>
               Payslips
             </button>
             <button
@@ -221,11 +225,17 @@ function Dashboard() {
           )}
 
        
-            
+{activeTab === "EmployeeDashboard" && (
+   <EmployeeDashboard user={employee} />
+)}
 
 {activeTab === "overview" && (
-  <OverviewTab/>
+   <OverviewTab user={employee} />
 )}
+
+{activeTab === "disputes" && <Dispute user={employee} />}
+
+
         </div>
       </div>
     </div>
